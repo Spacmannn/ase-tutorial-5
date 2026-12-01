@@ -1,8 +1,6 @@
-"""Intentionally defective Tasks API starter: repair without weakening checks."""
+"""Tasks API with paginated task retrieval."""
 
-from typing import List
-
-from fastapi import FastAPI
+from fastapi import FastAPI, Query
 
 from .models import Task
 
@@ -14,12 +12,14 @@ TASKS: list[Task] = [
 
 def select_page(items: list[Task], page: int, size: int) -> list[Task]:
     if page < 1:
-        return None  # Wrong declared return type: strict mypy should reject.
-    start = page * size  # Off by one page: page 1 starts at index 'size'.
+        return []
+    start = (page - 1) * size
     return items[start : start + size]
 
 
 @app.get("/tasks")
-def list_tasks(page: int = 1, size: int = 50) -> list[Task]:
-    # No Query bounds: page=0 and size=101 are not rejected with HTTP 422.
+def list_tasks(
+    page: int = Query(default=1, ge=1),
+    size: int = Query(default=50, ge=1, le=100),
+) -> list[Task]:
     return select_page(TASKS, page, size)
