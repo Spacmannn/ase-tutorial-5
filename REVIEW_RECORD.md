@@ -1,7 +1,7 @@
 # Individual self-review record
 
-MR URL: 
-Commit SHA: 
+MR URL: https://github.com/Spacmannn/ase-tutorial-5
+Commit SHA: 649a0d73486efe9da55d9ba323961f138d060e73
 Reviewer: self (not independent approval)
 
 For each category, enter **Pass**, **Issue**, or **N/A** and explain your decision using code/test/CI evidence. N/A requires a reason.
@@ -24,9 +24,16 @@ with a code reference and evidence. Use `[must]` for a blocking defect and
 `[question]` for a genuine design/behavior question. Add `[nit]` only if
 a legitimate non-blocking issue exists.
 
-1. `[must]`:
-2. `[question]`:
+1. `[must]` `src/tasks_api/app.py`: `start = page * size` skips the first page.
+   Baseline tests returned IDs 51-100 (expected 1-50) and 41-60 (expected 21-40).
+2. `[must]` `src/tasks_api/app.py`: `page < 1` returns `None`, and the endpoint
+   lacks page/size bounds. `page=0` raises response validation instead of HTTP 422;
+   strict mypy also rejects the `None` return.
 3. `[nit]` (if applicable):
+
+Task 1 baseline: `pytest -q` failed (3 tests); `ruff check .` failed (UP035,
+F401); `mypy src/ --strict` failed (incompatible `None` return). `ruff format
+--check .` passed (9 files).
 
 ## AI review comparison
 
